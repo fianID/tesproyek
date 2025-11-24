@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pemutar Musik Teknoman</title>
+</head>
+<body style="font-family: Arial; text-align: center; padding: 20px;">
+
+    <h2>Pemutar Musik Online 🎵</h2>
+    <p>Upload file musik sendiri (MP3 / WAV)</p>
+
+    <!-- Input upload musik -->
+    <input type="file" id="musicFile" accept="audio/*">
+
+    <br><br>
+
+    <!-- Player -->
+    <audio id="player" controls style="width: 300px;">
+        Browser kamu tidak mendukung audio tag.
+    </audio>
+
+    <script>
+        const fileInput = document.getElementById('musicFile');
+        const player = document.getElementById('player');
+
+        fileInput.addEventListener('change', function() {
+            const file = this.files[0];
+            const url = URL.createObjectURL(file);
+            player.src = url;
+            player.play();
+        });
+    </script>
+
+</body>
+</html>
